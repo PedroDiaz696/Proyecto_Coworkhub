@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CoWorkHub</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+    <h1>CoWorkHub</h1>
+    <div id="session" hidden>
+        <span id="who"></span>
+        <button id="logout" class="secondary">Salir</button>
+    </div>
+</header>
+
+<p id="message" role="status" hidden></p>
+
+<main>
+    <!-- inicio de sesion -->
+    <section id="login-view" class="card narrow">
+        <h2>Iniciar sesión</h2>
+        <form id="login-form">
+            <label>Usuario <input name="usuario" required autocomplete="username"></label>
+            <label>Contraseña <input name="contrasena" type="password" required autocomplete="current-password"></label>
+            <button>Entrar</button>
+        </form>
+    </section>
+
+    <div id="app-view" hidden>
+        <nav id="tabs">
+            <button data-tab="rooms">Disponibilidad</button>
+            <button data-tab="bookings">Reservas</button>
+            <button data-tab="consumption">Consumo</button>
+            <button data-tab="members" class="staff">Miembros</button>
+        </nav>
+
+        <section id="rooms" class="tab">
+            <div class="card">
+                <h2>Buscar salas libres</h2>
+                <form id="search-form" class="row">
+                    <label>Sede <select name="sedeId" required></select></label>
+                    <label>Fecha <input name="fecha" type="date" required></label>
+                    <label>Desde <input name="horaInicio" type="time" step="1800" value="09:00" required></label>
+                    <label>Hasta <input name="horaFin" type="time" step="1800" value="10:00" required></label>
+                    <label>Capacidad mínima <input name="capacidadMinima" type="number" min="1"></label>
+                    <button>Buscar</button>
+                </form>
+                <div id="results"></div>
+            </div>
+            <div class="card" id="booking-card" hidden>
+                <h2 id="booking-title">Reservar</h2>
+                <form id="booking-form" class="row">
+                    <label class="staff">Miembro <select name="miembroId"></select></label>
+                    <label>Asistentes <input name="asistentes" type="number" min="1" value="1" required></label>
+                    <fieldset id="services"><legend>Servicios (cantidad)</legend></fieldset>
+                    <button>Confirmar solicitud</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="bookings" class="tab card">
+            <h2>Reservas</h2>
+            <form id="filter-form" class="row staff">
+                <label>Estado
+                    <select name="estado">
+                        <option value="PENDING">Pendientes</option>
+                        <option value="CONFIRMED">Confirmadas</option>
+                        <option value="COMPLETED">Completadas</option>
+                        <option value="CANCELLED">Canceladas</option>
+                    </select>
+                </label>
+                <button>Filtrar</button>
+            </form>
+            <div id="booking-list"></div>
+        </section>
+
+        <section id="consumption" class="tab card">
+            <h2>Consumo mensual</h2>
+            <form id="consumption-form" class="row">
+                <label class="staff">Miembro <select name="miembroId"></select></label>
+                <label>Mes <input name="mes" type="month" required></label>
+                <button>Consultar</button>
+            </form>
+            <div id="consumption-result"></div>
+        </section>
+
+        <section id="members" class="tab staff">
+            <div class="card">
+                <h2>Registrar miembro</h2>
+                <form id="member-form" class="row">
+                    <label>Documento <input name="documento" required></label>
+                    <label>Nombre <input name="nombreCompleto" required></label>
+                    <label>Email <input name="email" type="email" required></label>
+                    <label>Plan <select name="planId" required></select></label>
+                    <label>Usuario <input name="usuario" required autocomplete="off"></label>
+                    <label>Contraseña <input name="contrasena" type="password" minlength="6" required autocomplete="new-password"></label>
+                    <button>Registrar</button>
+                </form>
+            </div>
+            <div class="card">
+                <h2>Miembros</h2>
+                <div id="member-list"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

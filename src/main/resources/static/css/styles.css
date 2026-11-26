@@ -1,0 +1,88 @@
+:root {
+    --primary: #1f4e79;
+    --background: #f3f5f8;
+    --border: #d5dbe3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: var(--background);
+    color: #1d2430;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+}
+
+header h1 { margin: 0; font-size: 1.3rem; }
+
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.narrow { max-width: 340px; margin: 48px auto; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+
+form.row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+
+input, select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+fieldset { border: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; }
+
+fieldset input { width: 80px; }
+
+button {
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+button.secondary { background: #5d6b7d; }
+
+nav { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+
+nav button { background: white; color: var(--primary); border: 1px solid var(--primary); }
+
+nav button.active { background: var(--primary); color: white; }
+
+.table-wrapper { overflow-x: auto; margin-top: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+
+td button { margin-right: 4px; padding: 4px 8px; font-size: .85rem; }
+
+#message { max-width: 928px; margin: 12px auto 0; padding: 10px 14px; border-radius: 6px; }
+
+#message.ok { background: #e3f3e6; color: #1d6b2f; }
+
+#message.error { background: #fbe5e5; color: #9b1c1c; }
+
+[hidden] { display: none !important; }

@@ -1,0 +1,53 @@
+Escenarios de aceptacion de la coleccion de Postman, ejecutados con un script de Node
+Fecha: 2026-11-25 00:22
+
+Login admin -> 200
+  OK   Responde 200
+Login recepcion -> 200
+  OK   Responde 200
+Login ana -> 200
+  OK   Responde 200
+01 Reservar sala libre con 2 servicios -> 201
+  OK   Responde 201
+  OK   Calcula el costo
+02 Reserva que se cruza -> 409
+  OK   Responde 409
+  OK   Codigo RN-01
+03 Reserva contigua -> 201
+  OK   Responde 201
+04a Reserva de 45 minutos -> 409
+  OK   Responde 409
+  OK   Codigo RN-02
+04b Reserva fuera del horario -> 409
+  OK   Responde 409
+  OK   Codigo RN-03
+05 Cancelar con 30 horas -> 200
+  OK   Responde 200
+  OK   Cargo 0
+06 Cancelar con 5 horas -> 200
+  OK   Responde 200
+  OK   Cargo 40000
+07 Cancelar con 1 hora -> 409
+  OK   Responde 409
+  OK   Codigo RN-08
+08 Confirmar una cancelada -> 409
+  OK   Responde 409
+  OK   Codigo RN-09
+09 Miembro consulta reserva ajena -> 403
+  OK   Responde 403
+10a Sin token -> 401
+  OK   Responde 401
+10b Token alterado -> 401
+  OK   Responde 401
+11 Eliminar sala con reservas -> 409
+  OK   Responde 409
+  OK   Codigo RN-12
+12 Sede sin nombre -> 400
+  OK   Responde 400
+  OK   Codigo VALIDACION
+13 Dos solicitudes simultaneas -> 200
+  OK   Una 201 y la otra 409
+14 Listar miembros suspendidos -> 200
+  OK   Responde 200
+  OK   Solo suspendidos
+pruebas: 30, fallos: 0
