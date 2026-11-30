@@ -6,12 +6,14 @@ import com.campuslands.coworkhub.persistence.entity.Equipment;
 import com.campuslands.coworkhub.persistence.entity.Location;
 import com.campuslands.coworkhub.persistence.entity.Member;
 import com.campuslands.coworkhub.persistence.entity.MembershipPlan;
+import com.campuslands.coworkhub.persistence.entity.Payment;
 import com.campuslands.coworkhub.persistence.entity.Room;
 import com.campuslands.coworkhub.presentation.dto.response.BookingItemResponse;
 import com.campuslands.coworkhub.presentation.dto.response.BookingResponse;
 import com.campuslands.coworkhub.presentation.dto.response.EquipmentResponse;
 import com.campuslands.coworkhub.presentation.dto.response.LocationResponse;
 import com.campuslands.coworkhub.presentation.dto.response.MemberResponse;
+import com.campuslands.coworkhub.presentation.dto.response.PaymentResponse;
 import com.campuslands.coworkhub.presentation.dto.response.PlanResponse;
 import com.campuslands.coworkhub.presentation.dto.response.RoomResponse;
 import com.campuslands.coworkhub.presentation.dto.response.ServiceResponse;
@@ -57,6 +59,11 @@ public final class Mappers {
         String username = m.getUserAccount() == null ? null : m.getUserAccount().getUsername();
         return new MemberResponse(m.getId(), m.getDocumentNumber(), m.getFullName(), m.getEmail(), m.getStatus(),
                 m.getPlan().getId(), m.getPlan().getName(), username);
+    }
+
+    public static PaymentResponse toResponse(Payment p) {
+        return new PaymentResponse(p.getId(), p.getBooking().getId(), p.getMethod(), p.getAmount(),
+                p.getCreatedAt());
     }
 
     public static BookingResponse toResponse(Booking b) {

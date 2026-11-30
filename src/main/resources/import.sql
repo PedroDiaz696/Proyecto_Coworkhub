@@ -72,3 +72,7 @@ INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (3, 2, 500.00, 9, 3);
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (4, 3, 5000.00, 11, 1);
 INSERT INTO booking_items (id, quantity, applied_unit_price, booking_id, service_id) VALUES (5, 2, 12000.00, 15, 2);
+-- pagos de ejemplo. las reservas 11 y 16 de Ana quedan sin pagar para probar
+INSERT INTO payments (id, method, amount, created_at, booking_id) VALUES (1, 'CASH', 0.00, TIMESTAMP(CURDATE() - INTERVAL 2 DAY, '15:05:00'), 12);
+INSERT INTO payments (id, method, amount, created_at, booking_id) VALUES (2, 'CARD', 24000.00, TIMESTAMP(CURDATE() - INTERVAL 8 DAY, '12:10:00'), 15);
+INSERT INTO payments (id, method, amount, created_at, booking_id) VALUES (3, 'TRANSFER', 0.00, TIMESTAMP(CURDATE() - INTERVAL 3 DAY, '12:15:00'), 13);

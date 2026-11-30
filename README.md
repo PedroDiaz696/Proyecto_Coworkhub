@@ -339,3 +339,8 @@ La configuración incluida es solo para desarrollo:
 ## Solución de problemas
 
 En Windows, si la carpeta del usuario contiene tildes o la letra ñ, Java puede fallar con `Unable to establish loopback connection`. La clase principal lo corrige usando la carpeta temporal del sistema.
+
+
+## Payment
+
+Se agregó el registro de pagos de las reservas. Un miembro puede pagar una reserva propia con `POST /api/reservas/{id}/pago`, indicando solo el medio de pago (`CASH`, `CARD` o `TRANSFER`). El valor lo toma el sistema del costo total de la reserva y la fecha se asigna automáticamente. Solo se pagan reservas completadas (`EX-01`) y cada una una sola vez (`EX-02`), algo que la base de datos también impide. Además, `GET /api/miembros/{id}/pagos` lista los pagos de un miembro y `GET /api/miembros/{id}/pagos/resumen` muestra cuántos hizo y cuánto pagó en total. Cada miembro ve únicamente los suyos, mientras que el administrador y la recepción pueden ver los de cualquiera. Los pagos se guardan en la tabla `payments` e `import.sql` incluye algunos de ejemplo.
